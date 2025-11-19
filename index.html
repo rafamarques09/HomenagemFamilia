@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homenagem à família</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Homenagem à família Ferreira Marques</h1>
+    <h2>Um site especial feito para quem amo</h2>
+    <p class="intro">Nossa família é cheia de amor, histórias e momentos marcantes. Cada pessoa tem uma importância única na nossa vida. Este site foi criado para demonstrar carinho e gratidão.</p>
+    <button class="btn" id="btnGaleria" onclick="mostrarGaleria()">Mostrar galeria</button>
+    <div id="galeria" style="display: none;">
+        <img src="fotos/familia1.jpg" alt="">
+        <img src="fotos/familia2.jpg" alt="">
+        <img src="fotos/familia3.jpg" alt="">
+        <img src="fotos/familia10.jpg" alt="">
+        <img src="fotos/famila5.jpg" alt="">
+        <img src="fotos/famila6.jpg" alt="">
+        <img src="fotos/familia7.jpg" alt="">
+        <img src="fotos/familia8.jpg" alt="">
+        <img src="fotos/familia9.jpg" alt="">
+    </div>
+    <button class="btn" id="btnMembro" onclick="mostrarNome()">Mostrar nome dos familiares</button>
+    <ul id="listaMembros"></ul>
+    <input class="input-membro" id="inputMembro" type="text" placeholder="Escreva o nome de um familiar:">
+    <p id="resultadoMembro"></p>
+    <button class="btn" id="btnMomento" onclick="mostrarMomentos()">Mostrar momentos marcantes</button>
+    <ul id="listaMomentos"></ul>
+    <script>
+        let membrosFamilia = ["Pai: Tiago","Mãe: Ana","Irmão: Gabriel"];
+        let matrizMembros = [
+            ["Tiago", 45],
+            ["Ana", 42],
+            ["Gabriel",24]
+        ];
+        let membro = {
+            nome: "Gabriel",
+            idade:24,
+            profissao:"Chefe de cozinha"
+        }
+        let momentosMarcantes = ["Aniversário","Viagem para Praia","Viagem para Gramado"];
+        function mostrarGaleria() {
+            let galeria = document.getElementById("galeria");
+            if (galeria.style.display === "none") {
+                galeria.style.display = "block";
+            } else {
+                galeria.style.display = "none";
+            }
+        }
+        function mostrarNome() {
+            let listaMembros = document.getElementById("listaMembros");
+            listaMembros.innerHTML = "";
+            for (let i = 0; i < membrosFamilia.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = membrosFamilia[i];
+                listaMembros.appendChild(li);
+            }
+        }
+        function mostrarMomentos() {
+            let listaMomentos = document.getElementById("listaMomentos");
+            listaMomentos.innerHTML = "";
+            for (let i = 0; i < momentosMarcantes.length; i++) {
+                let li = document.createElement("li");
+                li.textContent = momentosMarcantes[i];
+                listaMomentos.appendChild(li);
+            }
+        }
+        let inputMembro = document.getElementById("inputMembro");
+        inputMembro.addEventListener("input", mostrarIndividual);
+        function mostrarIndividual() {
+            let nomeProcurado = inputMembro.value;
+            let resultadoMembro = document.getElementById("resultadoMembro");
+            switch (nomeProcurado) {
+                case "Tiago":
+                    resultadoMembro.textContent = "Nome: " + matrizMembros[0][0] + ", Idade: " + matrizMembros[0][1];
+                    break;
+                case "Ana":
+                    resultadoMembro.textContent = "Nome: " + matrizMembros[1][0] + ", Idade: " + matrizMembros[1][1];
+                    break;
+                case "Gabriel":
+                    resultadoMembro.textContent = "Nome: " + matrizMembros[2][0] + ", Idade: " + matrizMembros[2][1];
+                    break;
+                default:
+                    resultadoMembro.textContent = "Familiar não encontrado.";
+            }
+        }
+    </script>
+</body>
+
+</html>
