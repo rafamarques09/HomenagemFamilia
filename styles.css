@@ -10,13 +10,20 @@ h1, h2{
     line-height: 1.5;
     margin:0 auto;
     width:70%;
+    text-align: justify;
 }
-#galeria img{
-    width: 200px;
-    height: 150px;
-    margin: 5px;
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.galeria-grid img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
     border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 .btn{
     display: block;
@@ -40,5 +47,8 @@ h1, h2{
 ul{
     list-style-type: none;
     padding: 0;
+    text-align: center;
+}
+#resultadoMembro{
     text-align: center;
 }
